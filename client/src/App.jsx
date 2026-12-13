@@ -25,7 +25,7 @@ const cache = new InMemoryCache({
 });
 
 const client = new ApolloClient({
-  uri: "http://localhost:5000/graphql",
+  uri: import.meta.env.VITE_GRAPHQL_URL || "http://localhost:5000/graphql",
   cache: cache,
 });
 

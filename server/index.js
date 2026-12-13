@@ -4,6 +4,7 @@ const colors = require("colors");
 const cors = require("cors");
 const express = require("express");
 const schema = require("./schema/schema");
+const { maxFieldsRule } = require("./schema/limits");
 const { createHandler } = require("graphql-http/lib/use/express");
 const { ruruHTML } = require("ruru/server");
 
@@ -17,6 +18,8 @@ app.all(
   "/graphql",
   createHandler({
     schema,
+    // Keep GraphQL's standard rules and add the field-count limit.
+    validationRules: (_req, _args, specifiedRules) => [...specifiedRules, maxFieldsRule],
     graphiql: process.env.NODE_ENV === "development",
   })
 );
